@@ -1,0 +1,133 @@
+.countdown-section {
+  padding: clamp(30px, 5vw, 52px) max(18px, env(safe-area-inset-left), env(safe-area-inset-right))
+    clamp(21px, 3.3vw, 35px);
+  background: linear-gradient(var(--midnight), var(--navy) 42%, #0b1427);
+}
+.countdown-content { width: min(100%, 710px); margin-inline: auto; text-align: center; }
+.countdown-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.6vw, 22px);
+  font: 400 clamp(.71rem, 2.9vw, .86rem)/1.4 var(--serif);
+  letter-spacing: .145em;
+  text-transform: uppercase;
+}
+.countdown-heading::before, .countdown-heading::after {
+  content: "";
+  flex: 1 1 32px;
+  max-width: 118px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  transform-origin: right;
+}
+.countdown-heading::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform-origin: left;
+}
+.countdown-grid {
+  --number-size: clamp(36px, min(10.4vw, calc(22px + 4.7vw)), 64px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(20px, 3.5vw, 34px);
+}
+.countdown-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  container-type: inline-size;
+}
+.countdown-unit + .countdown-unit::before {
+  content: "";
+  position: absolute;
+  inset: 9% auto 9% 0;
+  width: 1px;
+  background: var(--line);
+  transform-origin: center;
+}
+.countdown-unit dt {
+  font: 400 clamp(.59rem, 2.45vw, .74rem)/1.3 var(--serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.countdown-unit dd { height: calc(var(--number-size) * 1.12); max-width: 100%; }
+.countdown-digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font: 400 min(var(--number-size), calc((100cqw - 4px) / var(--digit-count) / .61))/1.12 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.countdown-digit {
+  position: relative;
+  display: block;
+  width: .61em;
+  height: 1.12em;
+  overflow: hidden;
+}
+.digit-static, .digit-in, .digit-out {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  white-space: pre;
+}
+.digit-roll { position: absolute; inset: 0; }
+.digit-out { animation: countdown-digit-out .43s var(--ease) both; }
+.digit-in { animation: countdown-digit-in .43s var(--ease) both; }
+.countdown-finished {
+  margin: 20px auto 0;
+  color: var(--antique);
+  font: 500 clamp(1.32rem, 4vw, 1.8rem)/1.2 var(--serif);
+}
+.countdown-ornament {
+  position: relative;
+  width: min(97%, 630px);
+  margin: clamp(16px, 2.8vw, 25px) auto 0;
+}
+.countdown-ornament img { height: auto; pointer-events: none; }
+.countdown-metal {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask: url("./assets/countdown/countdown-ribbon-mask.webp") center / 100% 100% no-repeat;
+}
+.countdown-metal i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 22%;
+  background: linear-gradient(105deg, transparent 15%, #f3dbad80 52%, transparent 85%);
+  animation: countdown-shine 15s linear infinite both;
+  animation-play-state: paused;
+}
+.countdown-section[data-visible="true"] .countdown-metal i { animation-play-state: running; }
+.countdown-section[data-entrance="waiting"] :is(.countdown-heading, .countdown-grid, .countdown-finished, .countdown-ornament) { opacity: 0; }
+.countdown-section[data-entrance="playing"] .countdown-heading { animation: countdown-heading-in .6s var(--ease) both; }
+.countdown-section[data-entrance="playing"] .countdown-heading::before,
+.countdown-section[data-entrance="playing"] .countdown-heading::after { animation: countdown-rules-in .6s var(--ease) both; }
+.countdown-section[data-entrance="playing"] :is(.countdown-grid, .countdown-finished) { animation: countdown-counters-in .7s .15s var(--ease) both; }
+.countdown-section[data-entrance="playing"] .countdown-unit + .countdown-unit::before { animation: countdown-separator-in .7s .15s var(--ease) both; }
+.countdown-section[data-entrance="playing"] .countdown-ornament { animation: countdown-ornament-in .85s .35s var(--ease) both; }
+@keyframes countdown-heading-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes countdown-counters-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes countdown-ornament-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes countdown-rules-in { from { opacity: 0; transform: scaleX(0); } }
+@keyframes countdown-separator-in { from { opacity: 0; transform: scaleY(.25); } }
+@keyframes countdown-digit-out { to { transform: translateY(-100%); } }
+@keyframes countdown-digit-in { from { transform: translateY(100%); } }
+@keyframes countdown-shine {
+  0%, 30% { transform: translateX(-102%); }
+  47%, 100% { transform: translateX(460%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .countdown-section[data-entrance] *,
+  .countdown-section[data-entrance] *::before,
+  .countdown-section[data-entrance] *::after { animation: none !important; }
+  .countdown-section[data-entrance="waiting"] :is(.countdown-heading, .countdown-grid, .countdown-finished, .countdown-ornament) { opacity: 1; }
+  .digit-out, .countdown-metal { display: none; }
+}

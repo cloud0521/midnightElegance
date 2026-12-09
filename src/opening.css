@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Chopin Script";
+  src: url("./assets/fonts/ChopinScript.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+.opening {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--midnight);
+  color: var(--ivory);
+}
+.opening .opening-sky {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  mask-image: linear-gradient(black 8%, #000e 30%, #0006 62%, transparent 86%);
+  pointer-events: none;
+}
+.opening-layout {
+  display: grid;
+  grid-template-rows: auto minmax(clamp(145px, 30svh, 255px), 1fr) auto;
+  justify-items: center;
+  min-height: 100%;
+  min-height: 100svh;
+  padding-block:
+    max(clamp(26px, 7.7svh, 74px), env(safe-area-inset-top))
+    max(clamp(20px, 7svh, 68px), env(safe-area-inset-bottom));
+}
+.opening-letter {
+  display: grid;
+  justify-items: center;
+  width: min(84%, 620px);
+  text-align: center;
+  animation: opening-letter-in .8s .12s var(--ease) both;
+}
+.opening-monogram, .opening-monogram-text {
+  width: clamp(42px, 7.4svh, 65px);
+  min-height: clamp(44px, 7.8svh, 68px);
+  animation: opening-art-in .75s var(--ease) both;
+}
+.opening-monogram img, .opening-divider { height: auto; }
+.opening-monogram-text { width: auto; color: var(--antique); font: 400 2.25rem/1 var(--serif); }
+.opening-kicker, .invitation-date {
+  font: 400 clamp(.67rem, 1.45svh, .77rem)/1.4 var(--serif);
+  letter-spacing: .29em;
+  text-transform: uppercase;
+}
+.opening-kicker { margin-top: clamp(12px, 2.45svh, 23px); }
+.opening-letter h1 {
+  margin-top: clamp(8px, 1.65svh, 15px);
+  outline: none;
+  font: 400 clamp(42px, min(15.3vw, 8.9svh), 76px)/1.1 "Chopin Script", var(--serif);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.opening-divider {
+  width: clamp(140px, 45vw, 188px);
+  margin-top: clamp(9px, 1.8svh, 17px);
+}
+.invitation-date { margin-top: clamp(9px, 1.75svh, 17px); font-size: clamp(.71rem, 1.6svh, .86rem); }
+.opening-portrait {
+  position: relative;
+  width: min(100%, 740px);
+  min-height: 0;
+  margin-top: clamp(3px, .75svh, 8px);
+  overflow: hidden;
+  contain: paint;
+  mask-image: linear-gradient(transparent, black 8%, black 60%, transparent 99%);
+  animation: opening-art-in 1s .17s var(--ease) both;
+}
+.opening-portrait img {
+  position: absolute;
+  inset: 0;
+  object-position: center 0%;
+  transform-origin: center 28%;
+  animation: opening-breath 24s ease-in-out infinite alternate;
+}
+.open-button {
+  display: grid;
+  place-items: center;
+  width: clamp(218px, min(65vw, 31svh), 266px);
+  min-height: 44px;
+  aspect-ratio: 595 / 143;
+  padding: .2rem .9rem;
+  border: 0;
+  background: transparent;
+  color: var(--antique);
+  font: 400 .76rem/1.25 var(--serif);
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  text-align: center;
+  transition: transform .24s var(--ease), color .25s;
+  animation: opening-art-in .65s .38s var(--ease) both;
+}
+.open-button img { position: absolute; inset: 0; object-fit: contain; transition: opacity .25s; opacity: .92; }
+.open-button span { position: relative; }
+.open-button:hover, .open-button:focus-visible { color: var(--ivory); }
+.open-button:hover img, .open-button:focus-visible img { opacity: 1; }
+.open-button:active { transform: scale(.985); }
+.opening-foil { position: relative; }
+.opening-foil::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  mask: var(--foil-image) center / contain no-repeat;
+  background: linear-gradient(110deg, transparent 42%, #f4dfac70 51%, transparent 60%) 100% 0 / 260% 100% no-repeat;
+  animation: opening-foil-shine 19s 1.2s infinite;
+}
+.opening.departing { pointer-events: none; animation: opening-dissolve .78s var(--ease) both; }
+@keyframes opening-art-in { from { opacity: 0; } }
+@keyframes opening-letter-in { from { opacity: 0; transform: translateY(7px); } }
+@keyframes opening-breath { to { transform: scale(1.032); } }
+@keyframes opening-foil-shine { 0% { background-position: 100% 0; } 9%, 100% { background-position: 0 0; } }
+@keyframes opening-dissolve { to { opacity: 0; } }
+@media (min-width: 741px) {
+  .opening-portrait {
+    width: min(72vw, 740px);
+    mask-image: linear-gradient(transparent, black 9%, black 64%, transparent), linear-gradient(90deg, transparent, black 16% 84%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (max-width: 740px) {
+  .opening-portrait {
+    height: min(calc(100% - clamp(3px, .75svh, 8px)), 94vw);
+  }
+}
+@media (max-height: 650px) {
+  .opening-layout { padding-top: max(20px, 5svh, env(safe-area-inset-top)); }
+  .opening-letter h1 { font-size: clamp(39px, min(15.3vw, 8.6svh), 59px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-portrait img, .opening-foil::after { animation: none !important; }
+}

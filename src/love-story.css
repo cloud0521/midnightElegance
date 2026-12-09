@@ -1,0 +1,203 @@
+.love-story {
+  --story-paper: #faf3e7;
+  --story-ink: #101722;
+  --story-bronze: #68451f;
+  --story-rule: #bd995d;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(32px, 5.5vw, 80px) clamp(16px, 4.6vw, 64px) clamp(29px, 5.5vw, 76px);
+  background: var(--story-paper);
+  color: var(--story-ink);
+}
+.love-story::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(100%, 410px);
+  content: "";
+  opacity: .46;
+  background: url("./assets/love-story/ivory-parchment-texture.webp") top center / auto 410px repeat-x;
+  mask-image: linear-gradient(black 15%, transparent);
+}
+.love-story-layout { width: min(100%, 1140px); margin-inline: auto; }
+.love-story-header { position: relative; text-align: center; }
+.love-story-header h2 {
+  position: relative;
+  color: var(--story-bronze);
+  font: 400 clamp(48px, 13vw, 64px)/1.05 "Great Vibes", var(--serif);
+}
+.love-story-header h2 span {
+  display: block;
+  margin-bottom: .35rem;
+  font: 400 clamp(17px, 5vw, 23px)/1.3 var(--serif);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+}
+.story-leaves {
+  position: absolute;
+  z-index: -1;
+  top: clamp(-32px, -5vw, -16px);
+  width: min(30%, 210px);
+  pointer-events: none;
+}
+.story-leaves-left { left: -3%; }
+.story-leaves-right { right: -3%; }
+.story-leaves img { display: block; height: auto; transform-origin: top left; }
+.story-leaves-right img { transform-origin: top right; }
+.story-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: clamp(150px, 42vw, 190px);
+  margin: .55rem auto 0;
+  color: #a77b35;
+  font-size: .9rem;
+  line-height: 1;
+}
+.story-divider i { font-style: normal; }
+.story-divider::before, .story-divider::after {
+  flex: 1;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, transparent, var(--story-rule));
+  transform-origin: right;
+}
+.story-divider::after { background: linear-gradient(90deg, var(--story-rule), transparent); transform-origin: left; }
+.chapter-cards {
+  display: grid;
+  width: min(100%, 650px);
+  margin: clamp(18px, 3vw, 32px) auto 0;
+  padding: 0;
+  gap: clamp(15px, 4vw, 20px);
+  list-style: none;
+}
+.chapter-card {
+  --photo-share: 43%;
+  --number-size: clamp(38px, 10vw, 44px);
+  --card-radius: 20px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--photo-share) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: clamp(121px, 34vw, 145px);
+  min-width: 0;
+  border: 1px solid var(--story-rule);
+  border-radius: var(--card-radius);
+  background: #fff8ee52;
+}
+.chapter-photo {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border-radius: calc(var(--card-radius) - 1px) 0 0 calc(var(--card-radius) - 1px);
+  background: #e1d1b8;
+}
+.chapter-photo img {
+  position: absolute;
+  inset: 0;
+  animation: story-photo-breath var(--photo-cycle, 24s) ease-in-out infinite alternate;
+}
+.chapter-card:nth-child(2) { --photo-cycle: 27s; --metal-delay: 4.8s; --card-stagger: .1s; }
+.chapter-card:nth-child(3) { --photo-cycle: 21s; --metal-delay: 8.2s; --card-stagger: .2s; }
+.chapter-number {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--photo-share);
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: var(--number-size);
+  aspect-ratio: 1;
+  border: 2px solid var(--story-paper);
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(130deg, #b48943, #f2d69a 46%, #d0a460 78%, #edd092);
+  color: #422810;
+  font: 500 clamp(20px, 5.6vw, 24px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.chapter-number span { position: relative; }
+.chapter-number::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 46%;
+  content: "";
+  background: linear-gradient(108deg, transparent, #fff0c78c, transparent);
+  animation: story-medallion-shine 17s var(--metal-delay, 1.8s) linear infinite both;
+}
+.chapter-copy {
+  align-self: center;
+  padding: .75rem .65rem .75rem calc(var(--number-size) / 2 + 9px);
+  font-family: var(--serif);
+  overflow-wrap: anywhere;
+}
+.chapter-copy h3 { font-size: clamp(20px, 5.2vw, 24px); line-height: 1.05; font-weight: 600; }
+.chapter-copy p { margin-top: .35rem; font-size: clamp(14px, 3.75vw, 16px); line-height: 1.47; }
+.story-hearts { position: relative; width: min(100%, 650px); margin: clamp(25px, 5vw, 40px) auto 0; }
+.story-hearts img { display: block; height: auto; }
+.story-heart-metal {
+  position: absolute;
+  inset: 0;
+  mask: url("./assets/love-story/hearts-metal-mask.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.story-heart-metal i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 21%;
+  background: linear-gradient(110deg, transparent, #fff0bd83 53%, transparent);
+  animation: story-heart-shine 17s 1.6s linear infinite both;
+}
+.story-leaves img, .chapter-photo img, .chapter-number::before, .story-heart-metal i { animation-play-state: paused; }
+[data-story-visible="true"] .story-leaves img, .chapter-card[data-story-visible="true"] img,
+.chapter-card[data-story-visible="true"] .chapter-number::before, [data-story-visible="true"] .story-heart-metal i { animation-play-state: running; }
+.story-leaves img { animation-name: story-leaf-sway; animation-duration: 16s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.story-leaves-right img { animation-direction: reverse; }
+[data-story-entrance="waiting"] { opacity: 0; }
+.love-story-header[data-story-entrance="playing"] h2 { animation: story-heading-in .8s var(--ease) both; }
+.love-story-header[data-story-entrance="playing"] .story-leaves { animation: story-leaves-in .85s var(--ease) both; }
+.love-story-header[data-story-entrance="playing"] .story-divider i { animation: story-leaves-in .6s .18s var(--ease) both; }
+.love-story-header[data-story-entrance="playing"] .story-divider::before,
+.love-story-header[data-story-entrance="playing"] .story-divider::after { animation: story-divider-in .68s .18s var(--ease) both; }
+.chapter-card[data-story-entrance="playing"] { animation: story-card-in .72s var(--ease) both; }
+.story-hearts[data-story-entrance="playing"] { animation: story-hearts-in 1s var(--ease) both; }
+@keyframes story-heading-in { from { opacity: 0; transform: translateY(7px); } }
+@keyframes story-leaves-in { from { opacity: 0; } }
+@keyframes story-divider-in { from { opacity: 0; transform: scaleX(0); } }
+@keyframes story-card-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes story-hearts-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes story-leaf-sway { 0%, 65%, 100% { transform: rotate(0); } 82% { transform: rotate(.45deg); } }
+@keyframes story-photo-breath { to { transform: scale(1.042); } }
+@keyframes story-medallion-shine { 0% { transform: translateX(-108%); } 11%, 100% { transform: translateX(220%); } }
+@keyframes story-heart-shine { 0% { transform: translateX(-110%); } 15%, 100% { transform: translateX(480%); } }
+@media (min-width: 741px) {
+  .story-leaves { width: min(26%, 210px); }
+  .story-leaves-left { left: 3%; }
+  .story-leaves-right { right: 3%; }
+}
+@media (min-width: 1024px) {
+  .love-story-header h2 { font-size: clamp(76px, 6.5vw, 100px); }
+  .love-story-header h2 span { font-size: clamp(24px, 2vw, 30px); }
+  .story-divider { width: clamp(240px, 22vw, 300px); }
+  .chapter-cards { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 2vw, 28px); }
+  .chapter-card {
+    --number-size: clamp(50px, 4.8vw, 58px);
+    --card-radius: 26px;
+    display: flex;
+    flex-direction: column;
+  }
+  .chapter-photo { aspect-ratio: 4 / 3; border-radius: calc(var(--card-radius) - 1px) calc(var(--card-radius) - 1px) 0 0; }
+  .chapter-number { position: relative; inset: auto; translate: none; align-self: center; margin-top: calc(var(--number-size) / -2); font-size: clamp(26px, 2vw, 32px); }
+  .chapter-copy { padding: .42rem clamp(.9rem, 2.2vw, 1.9rem) clamp(1.2rem, 2.2vw, 2rem); text-align: center; }
+  .chapter-copy h3 { font-size: clamp(26px, 2.3vw, 32px); }
+  .chapter-copy p { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; }
+  .chapter-card[data-story-entrance="playing"] { animation-delay: var(--card-stagger, 0s); }
+  .story-hearts { width: 90%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .love-story [data-story-entrance="waiting"] { opacity: 1; }
+  .love-story *, .love-story *::before, .love-story *::after { animation: none !important; }
+  .story-heart-metal, .chapter-number::before { display: none; }
+}

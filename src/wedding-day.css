@@ -1,0 +1,213 @@
+.wedding-day {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  padding: clamp(12px, 2.5vw, 36px) clamp(10px, 2.7vw, 36px);
+  color: var(--ivory);
+  background: #04121f;
+}
+.day-layout {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 1080px);
+  margin-inline: auto;
+  padding: clamp(51px, 15cqw, 146px) clamp(26px, 8cqw, 90px) clamp(62px, 22cqw, 185px);
+  text-align: center;
+  font-family: var(--serif);
+}
+.day-floral-border {
+  --side-width: min(10.75cqw, 68px);
+  --side-inset: max(0px, calc(7cqw - var(--side-width) * .65));
+  --upper-gap: calc(12.7cqw - 5px);
+  --lower-gap: calc(19.3cqw - 2px);
+  position: absolute;
+  container-type: inline-size;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.day-floral { position: absolute; }
+.day-floral-top, .day-floral-bottom { inset-inline: 0; }
+.day-floral-top { top: 0; mask-image: linear-gradient(black calc(100% - 4px), transparent); }
+.day-floral-bottom { bottom: 0; }
+.day-floral-left-upper, .day-floral-right-upper, .day-floral-left-lower, .day-floral-right-lower { width: var(--side-width); }
+.day-floral-left-upper, .day-floral-left-lower { left: var(--side-inset); }
+.day-floral-right-upper, .day-floral-right-lower { right: var(--side-inset); }
+.day-floral-left-upper, .day-floral-right-upper {
+  top: var(--upper-gap);
+  mask-image: linear-gradient(transparent, black 5px);
+}
+.day-floral-left-lower, .day-floral-right-lower { bottom: var(--lower-gap); }
+.day-vine {
+  position: absolute;
+  top: calc(var(--upper-gap) + var(--side-width) * 3.5);
+  width: 9px;
+  height: max(0px, calc(100% - var(--upper-gap) - var(--lower-gap) - var(--side-width) * 6.46));
+  color: #b79761;
+}
+.day-vine-left { left: calc(var(--side-inset) + var(--side-width) * .33 - 4.5px); }
+.day-vine-right { right: calc(var(--side-inset) + var(--side-width) * .33 - 4.5px); transform: scaleX(-1); }
+.day-ornament-art { display: block; position: relative; }
+.day-ornament-art img { display: block; height: auto; object-fit: contain; }
+.day-foil { position: absolute; inset: 0; overflow: hidden; mask: var(--day-mask) center / 100% 100% no-repeat; pointer-events: none; }
+.day-foil i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 24%;
+  background: linear-gradient(112deg, transparent 22%, #f4dca864 53%, transparent 79%);
+  animation: day-reflection 19s 1.8s linear infinite both;
+  animation-play-state: paused;
+}
+.day-floral-bottom .day-foil i { animation-delay: 8s; }
+.day-floral-right-upper .day-foil i, .day-floral-right-lower .day-foil i { animation-delay: 6.5s; }
+.day-architecture .day-foil i { animation-duration: 23s; animation-delay: 3.2s; }
+.day-venue-reception .day-architecture .day-foil i { animation-delay: 10s; }
+[data-day-visible="true"] .day-foil i { animation-play-state: running; }
+.day-heading p {
+  margin-inline: auto;
+  font: 400 clamp(.67rem, 2.7vw, 1.04rem)/1.5 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  color: var(--antique);
+}
+.day-heading h2 {
+  margin: .35rem 0 0;
+  color: var(--ivory);
+  font: italic 400 clamp(37px, 10.4vw, 81px)/1.02 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.day-divider {
+  width: min(85%, clamp(162px, 48vw, 348px));
+  display: flex;
+  align-items: center;
+  gap: .46rem;
+  margin: clamp(12px, 2vw, 25px) auto;
+  color: var(--antique);
+}
+.day-divider i { width: 8px; height: 8px; border: 1px solid currentColor; rotate: 45deg; }
+.day-divider::before, .day-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  transform-origin: right;
+}
+.day-divider::after { background: linear-gradient(90deg, var(--gold), transparent); transform-origin: left; }
+.day-venues { display: grid; min-width: 0; }
+.day-venue { display: flex; flex-direction: column; align-items: stretch; min-width: 0; }
+.day-architecture-slot { display: flex; flex: none; align-items: end; justify-content: center; }
+.day-architecture { width: min(65%, 347px); }
+.day-venue-reception .day-architecture { width: min(87%, 440px); }
+.day-venue-info { display: flex; flex: 1; flex-direction: column; align-items: center; min-width: 0; }
+.day-venue-info h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.6vw, 10px);
+  margin-top: clamp(8px, 1.35vw, 15px);
+  color: var(--antique);
+  font: 500 clamp(.75rem, 3.1vw, 1.23rem)/1.25 var(--serif);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.day-sprig { flex: none; color: var(--gold); }
+.day-sprig:last-child { transform: scaleX(-1); }
+.day-when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem 0;
+  margin-top: .55rem;
+  font: 500 clamp(.74rem, 2.85vw, 1.05rem)/1.25 var(--serif);
+}
+.day-when span { display: inline-flex; align-items: center; gap: .32rem; padding-inline: clamp(5px, 1.5vw, 12px); }
+.day-when span + span { border-left: 1px solid var(--line); }
+.day-when svg { color: var(--gold); flex-shrink: 0; }
+.day-venue-name {
+  margin-top: .46rem;
+  max-width: 100%;
+  font: italic 400 clamp(24px, 6.7vw, 41px)/1.12 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.day-address {
+  margin: .35rem auto 0;
+  font: 400 clamp(.91rem, 3.45vw, 1.14rem)/1.5 var(--serif);
+  overflow-wrap: anywhere;
+}
+.day-directions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .5rem;
+  color: var(--antique);
+  text-transform: uppercase;
+  font: 500 clamp(.66rem, 2.6vw, .8rem)/1.4 var(--serif);
+  letter-spacing: .13em;
+  transition: color .2s, transform .2s;
+}
+.day-directions::after {
+  content: "";
+  position: absolute;
+  inset: auto 5px 8px;
+  height: 1px;
+  background: var(--line);
+  transition: background-color .2s;
+}
+.day-directions svg { flex: none; transition: transform .2s; }
+.day-directions:is(:hover, :focus-visible) { color: var(--ivory); }
+.day-directions:is(:hover, :focus-visible)::after { background: var(--gold); }
+.day-directions:is(:hover, :focus-visible) svg { transform: translate(2px,-2px); }
+.day-directions:active { transform: scale(.97); }
+.day-between { margin-block: clamp(18px, 3.5vw, 32px); }
+[data-day-entrance="waiting"] { opacity: 0; }
+.day-heading[data-day-entrance="playing"] { animation: day-information-in .8s var(--ease) both; }
+.day-floral[data-day-entrance="playing"] { animation: day-fade-in 1s var(--ease) both; }
+.day-venue[data-day-entrance="playing"] .day-architecture { animation: day-art-in .95s var(--venue-delay, 0s) var(--ease) both; }
+.day-venue[data-day-entrance="playing"] .day-venue-info { animation: day-information-in .75s calc(.13s + var(--venue-delay, 0s)) var(--ease) both; }
+.day-divider[data-day-entrance="playing"] i { animation: day-fade-in .6s var(--ease) both; }
+.day-divider[data-day-entrance="playing"]::before,
+.day-divider[data-day-entrance="playing"]::after { animation: day-rule-in .65s var(--ease) both; }
+@keyframes day-fade-in { from { opacity: 0; } }
+@keyframes day-art-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes day-information-in { from { opacity: 0; transform: translateY(7px); } }
+@keyframes day-rule-in { from { opacity: 0; transform: scaleX(0); } }
+@keyframes day-reflection { 0% { transform: translateX(-103%); } 13%, 100% { transform: translateX(420%); } }
+@media (max-width: 480px) {
+  .day-heading h2 { font-size: clamp(36px, 9.8vw, 47px); }
+}
+@media (min-width: 1024px) {
+  .day-venues[data-columns="2"] {
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5.6vw, 74px);
+  }
+  .day-venues[data-columns="2"]::before {
+    content: "";
+    position: absolute;
+    inset: 6% auto 4% 50%;
+    width: 1px;
+    background: linear-gradient(transparent, var(--line) 26% 74%, transparent);
+  }
+  .day-between { display: none; }
+  .day-architecture-slot { min-height: clamp(160px, 17vw, 212px); }
+  .day-architecture { width: min(72%, 347px); }
+  .day-venue-reception .day-architecture { width: min(92%, 440px); }
+  .day-venue-reception { --venue-delay: .12s; }
+  .day-venue-info { position: relative; }
+  .day-address { padding-inline: .2rem; }
+  .day-directions { margin-top: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wedding-day [data-day-entrance="waiting"] { opacity: 1; }
+  .wedding-day *, .wedding-day *::before, .wedding-day *::after { animation: none !important; }
+  .day-foil { display: none; }
+  .day-directions:is(:hover, :focus-visible) svg { transform: none; }
+}

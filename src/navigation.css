@@ -1,0 +1,122 @@
+:root {
+  --header-height: 70px;
+  --header-inset: env(safe-area-inset-top, 0px);
+}
+.invitation main section { scroll-margin-top: calc(var(--header-height) + var(--header-inset) + 12px); }
+.invitation main section:focus:not(:focus-visible) { outline: none; }
+.site-header {
+  --header-gutter: max(18px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  padding-top: var(--header-inset);
+  background: var(--midnight);
+  color: var(--ivory);
+}
+.invitation-entering .site-header { visibility: hidden; }
+.header-bar {
+  display: grid;
+  grid-template-columns: minmax(88px, 1fr) minmax(0, max-content) minmax(88px, 1fr);
+  align-items: center;
+  min-height: var(--header-height);
+  padding: 0 var(--header-gutter) 7px;
+}
+.header-start, .header-end { display: flex; align-items: center; min-width: 0; }
+.header-end { justify-content: flex-end; }
+.header-names {
+  min-width: 0;
+  max-width: min(33vw, 25rem);
+  overflow: hidden;
+  padding-block: .28em .35em;
+  font: 400 clamp(24px, calc(8vw - 2px), 28px)/1.05 "Great Vibes", var(--serif);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--antique);
+  transition: color .2s ease, opacity .2s ease;
+}
+.header-icon:hover { color: var(--ivory); }
+.header-music[data-playing="false"] { color: var(--silver); }
+.header-music[data-playing="false"]::after {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 1px;
+  background: currentColor;
+  rotate: -45deg;
+  box-shadow: 0 1px var(--midnight);
+}
+.header-ribbon {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 17px;
+  pointer-events: none;
+}
+.ribbon-reflection { animation: ribbon-reflection 15s 1.5s ease-in-out infinite; }
+@keyframes ribbon-reflection {
+  0% { transform: translateX(0); }
+  22%, 100% { transform: translateX(1370px); }
+}
+.header-desktop-links, .header-rsvp { display: none; }
+.header-menu {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  max-height: calc(100dvh - var(--header-height) - var(--header-inset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--navy);
+  padding: .5rem var(--header-gutter) max(1rem, env(safe-area-inset-bottom, 0px));
+  border-bottom: 1px solid var(--line);
+  animation: header-menu-in .28s var(--ease) both;
+}
+.header-menu ul { padding: 0; list-style: none; }
+.header-menu li + li { border-top: 1px solid var(--line); }
+.header-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: .35rem .35rem;
+  font: 500 1.46rem/1.15 var(--serif);
+}
+.header-menu a[href="#rsvp"] { color: var(--antique); }
+.header-menu a:hover { color: var(--antique); }
+@keyframes header-menu-in { from { opacity: 0; transform: translateY(-7px); } }
+@media (max-width: 355px) {
+  .header-bar { grid-template-columns: minmax(80px, 1fr) minmax(0, max-content) minmax(80px, 1fr); }
+  .header-end { margin-right: -8px; }
+}
+@media (min-width: 741px) {
+  .site-header { --header-gutter: max(var(--edge), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+  .header-names { font-size: 32px; }
+  .header-menu { inset-inline: auto var(--header-gutter); width: min(21rem, 100%); }
+}
+@media (min-width: 1040px) {
+  .header-desktop-links { display: flex; align-items: center; gap: clamp(.7rem, 1.7vw, 1.65rem); margin-left: .65rem; }
+  .header-desktop-links a, .header-rsvp {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .69rem;
+    letter-spacing: .095em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .header-rsvp { color: var(--antique); padding-inline: .75rem; }
+  .header-desktop-links a:hover { color: var(--antique); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-reflection { animation: none !important; }
+}

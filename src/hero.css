@@ -1,0 +1,135 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--midnight);
+}
+.hero .hero-sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  mask-image: linear-gradient(black 80%, transparent);
+}
+.hero-stationery {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, clamp(540px, 70svh, 650px));
+  min-height: calc(100svh - var(--header-height) - var(--header-inset));
+  margin-inline: auto;
+  padding-block: clamp(128px, 18svh, 174px) clamp(116px, 20svh, 176px);
+}
+.hero-frame {
+  position: absolute;
+  z-index: -1;
+  top: 1%;
+  left: 1.5%;
+  width: 97%;
+  height: 103%;
+  overflow: visible;
+  pointer-events: none;
+  animation: hero-ornament-in 1.05s var(--ease) both;
+}
+.hero-floral {
+  position: absolute;
+  z-index: -1;
+  width: min(66%, 380px);
+  pointer-events: none;
+  animation: hero-ornament-in .95s .08s var(--ease) both;
+}
+.hero-floral img { display: block; height: auto; object-fit: contain; }
+.hero-floral-top { top: 1.2%; left: 0; }
+.hero-floral-bottom { bottom: 2.4%; right: 0; width: min(64%, 365px); }
+.hero-copy {
+  position: relative;
+  width: min(76%, 450px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  font-family: var(--serif);
+  animation: hero-letter-in .8s .14s var(--ease) both;
+}
+.hero-invited {
+  font-size: clamp(.73rem, 2.8vw, .91rem);
+  line-height: 1.45;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.hero-copy h1 {
+  width: 100%;
+  margin-top: clamp(12px, 2.1svh, 22px);
+  font: 400 clamp(53px, min(15.6vw, 9.1svh), 84px)/1.17 "Great Vibes", var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.hero-copy h1:focus { outline: none; }
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .32rem;
+  width: clamp(130px, 39%, 155px);
+  margin-top: clamp(3px, .65svh, 8px);
+  color: var(--antique);
+  font-size: .85rem;
+  line-height: 1;
+}
+.hero-divider::before, .hero-divider::after {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+  content: "";
+}
+.hero-divider::after { rotate: 180deg; }
+.hero-date {
+  width: min(100%, 365px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(44px, .65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.26rem, 1.3vw, .6rem);
+  margin-top: clamp(10px, 1.7svh, 18px);
+  text-transform: uppercase;
+}
+.hero-date-side {
+  padding-block: .4rem;
+  border-block: 1px solid var(--line);
+  font-size: clamp(.68rem, 2.6vw, .82rem);
+  letter-spacing: .08em;
+  line-height: 1.2;
+}
+.hero-date-middle { display: grid; justify-items: center; line-height: 1; font-size: .86rem; letter-spacing: .095em; }
+.hero-date-middle span:first-child, .hero-date-middle strong { color: var(--antique); }
+.hero-date-middle strong { font-size: clamp(39px, 10vw, 53px); font-weight: 400; font-variant-numeric: lining-nums; letter-spacing: -.035em; }
+.hero-venue { margin-top: clamp(14px, 2.5svh, 24px); overflow-wrap: anywhere; }
+.hero-venue-label { font-size: .86rem; letter-spacing: .22em; text-transform: uppercase; margin-bottom: .28rem; }
+.hero-venue-name { font-size: clamp(1.05rem, 4vw, 1.23rem); line-height: 1.2; }
+.hero-location { font-size: .95rem; line-height: 1.3; }
+.hero-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  margin-top: clamp(7px, 1.5svh, 15px);
+  font: 400 clamp(23px, 6vw, 32px)/1.2 "Great Vibes", var(--serif);
+  transition: color .22s ease-out;
+}
+.hero-explore svg { flex: none; color: var(--antique); transition: transform .22s ease-out; }
+.hero-explore:hover { color: var(--antique); }
+.hero-explore:hover svg { transform: translateX(2px); }
+.invitation-entering .hero-frame,
+.invitation-entering .hero-floral,
+.invitation-entering .hero-copy { animation-play-state: paused; }
+@keyframes hero-ornament-in { from { opacity: 0; } }
+@keyframes hero-letter-in { from { opacity: 0; transform: translateY(7px); } }
+@media (max-height: 680px) {
+  .hero-stationery { padding-block: 103px 107px; }
+  .hero-floral-top { width: min(61%, 292px); }
+  .hero-floral-bottom { width: min(59%, 285px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-frame, .hero-floral, .hero-copy { animation: none; }
+  .hero-explore:hover svg { transform: none; }
+}
