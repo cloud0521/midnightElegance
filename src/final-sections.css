@@ -138,11 +138,11 @@
 .rsvp-stationery .stationery-sheet { max-width: 1080px; }
 .rsvp-popup {
   position: fixed;
-  inset: 0;
+  inset: var(--rsvp-viewport-top, 0px) 0 var(--rsvp-viewport-bottom, 0px);
   margin: auto;
   box-sizing: border-box;
   width: min(760px, calc(100% - 24px));
-  max-height: calc(100dvh - 24px);
+  max-height: calc(var(--rsvp-viewport-height, 100dvh) - 24px);
   overflow: auto;
   overscroll-behavior: contain;
   padding: 48px clamp(8px, 2vw, 20px) clamp(8px, 2vw, 20px);
@@ -228,6 +228,7 @@
 .rsvp-success svg { color: var(--bronze); }
 .rsvp-success h3 { margin: .3rem 0; color: var(--bronze); }
 .rsvp-success p { margin-inline: auto; }
+.rsvp-success .reply-submit { margin-top: 1rem; }
 .closing-suite {
   --stationery-accent: var(--antique);
   --stationery-gold: var(--gold);

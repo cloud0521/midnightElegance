@@ -229,13 +229,13 @@ export const sampleWedding: WeddingExperience = {
   // ============================================================
   rsvp: {
     deadline: '2027-11-18T23:59:59+08:00',
-    allowPlusOne: false,
+    allowPlusOne: true,
     allowChildren: false,
     defaultReservedSeats: 1,
     allowGuestMessage: true,
     intro: 'Kindly respond on or before November 18, 2027. We would be honored to celebrate with you.',
     policyTitle: 'A note about your invitation',
-    policyText: 'We have lovingly reserved one seat in your name. As much as we adore your little ones, our celebration will be an adults-only occasion.',
+    policyText: 'As much as we adore your little ones, our celebration will be an adults-only occasion.',
     nameLabel: 'Your full name',
     namePlaceholder: 'How should we welcome you?',
     attendanceLabel: 'Will you join us?',
@@ -245,7 +245,8 @@ export const sampleWedding: WeddingExperience = {
     submitLabel: 'Send my response',
     questions: [
       { id: 'attendance', label: 'Attendance', type: 'select', required: true, options: [{ label: 'Joyfully accept', value: 'yes' }, { label: 'Regretfully decline', value: 'no' }] },
-      { id: 'guest-count', label: 'Reserved seats', type: 'select', required: true, options: [{ label: 'One reserved seat', value: '1' }] },
+      { id: 'guest-count', label: 'Number of guests', type: 'select', required: true,
+        options: ['1', '2', '3', '4', '5'].map((value) => ({ label: value, value })) },
       { id: 'message', label: 'Message', type: 'textarea' },
     ],
     confirmation: {

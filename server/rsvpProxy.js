@@ -4,7 +4,7 @@ const MAX_BODY_BYTES = 16_000;
 const UUID_V4_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export function validateRsvpPayload(payload, maxGuests = 1) {
+export function validateRsvpPayload(payload, maxGuests = 5) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     throw requestError_("The RSVP request must be a JSON object.");
   }
@@ -63,10 +63,6 @@ export function validateRsvpPayload(payload, maxGuests = 1) {
   if (!["accept", "decline"].includes(payload.attendance)) {
     throw requestError_("Choose an attendance response.");
   }
-  if (payload.attendance === "decline" && guestNames.length !== 1) {
-    throw requestError_("Enter only your own name when declining.");
-  }
-
   if (typeof payload.message !== "string" || payload.message.length > 2000) {
     throw requestError_("The message must be 2,000 characters or fewer.");
   }

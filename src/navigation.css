@@ -11,6 +11,7 @@
   top: 0;
   padding-top: var(--header-inset);
   background: var(--midnight);
+  box-shadow: 0 -1px 0 var(--midnight);
   color: var(--ivory);
 }
 .invitation-entering .site-header { visibility: hidden; }

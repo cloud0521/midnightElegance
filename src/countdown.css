@@ -1,6 +1,6 @@
 .countdown-section {
-  padding: clamp(30px, 5vw, 52px) max(18px, env(safe-area-inset-left), env(safe-area-inset-right))
-    clamp(21px, 3.3vw, 35px);
+  padding: clamp(38px, 5.6vw, 60px) max(18px, env(safe-area-inset-left), env(safe-area-inset-right))
+    clamp(29px, 4vw, 43px);
   background: linear-gradient(var(--midnight), var(--navy) 42%, #0b1427);
 }
 .countdown-content { width: min(100%, 710px); margin-inline: auto; text-align: center; }
@@ -29,14 +29,14 @@
   --number-size: clamp(36px, min(10.4vw, calc(22px + 4.7vw)), 64px);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(20px, 3.5vw, 34px);
+  margin-top: clamp(25px, 4vw, 39px);
 }
 .countdown-unit {
   position: relative;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
   min-width: 0;
   container-type: inline-size;
 }
@@ -87,7 +87,7 @@
 .countdown-ornament {
   position: relative;
   width: min(97%, 630px);
-  margin: clamp(16px, 2.8vw, 25px) auto 0;
+  margin: clamp(21px, 3.3vw, 30px) auto 0;
 }
 .countdown-ornament img { height: auto; pointer-events: none; }
 .countdown-metal {

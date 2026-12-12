@@ -28,6 +28,7 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
   const [popup, setPopup] = useState(false);
   const [interacted, setInteracted] = useState(false);
   const dialog = useRef(null);
+  const heading = useRef(null);
   const inlineHeight = useRef(0);
   const draft = useRef({ name: '', message: '', guests: [] });
   const motion = (id) => prompted.current ? {} : stationeryMotion(id);
@@ -70,21 +71,70 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
   }, [popup]);
 
   useEffect(() => {
-    if (!popup || status.kind !== 'success') return;
-    const timer = setTimeout(() => dialog.current?.close(), 3000);
-    return () => clearTimeout(timer);
-  }, [popup, status.kind]);
+    const viewport = window.visualViewport;
+    if (!active || !viewport) return;
+
+    const modal = popup ? dialog.current : null;
+    const container = modal ?? root.current;
+    let frame;
+    function keepFieldVisible() {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const top = viewport.offsetTop;
+        const height = viewport.height;
+        const layoutHeight = document.documentElement.clientHeight;
+        const keyboardInset = viewport.scale === 1 && height < layoutHeight - 80;
+        if (modal) {
+          modal.style.setProperty('--rsvp-viewport-top', keyboardInset ? `${top}px` : '');
+          modal.style.setProperty('--rsvp-viewport-height', keyboardInset ? `${height}px` : '');
+          modal.style.setProperty('--rsvp-viewport-bottom', keyboardInset ? `${layoutHeight - top - height}px` : '');
+        }
+
+        const field = document.activeElement;
+        if (!keyboardInset || !container.contains(field) || !field.matches('input[type="text"], input:not([type]), textarea')) return;
+
+        const modalBounds = modal?.getBoundingClientRect();
+        const fieldBounds = field.getBoundingClientRect();
+        const visibleBottom = Math.min(top + height, modalBounds?.bottom ?? Infinity) - 16;
+        const visibleTop = Math.max(top, modalBounds?.top ?? top) + 12;
+        const delta = fieldBounds.bottom > visibleBottom
+          ? fieldBounds.bottom - visibleBottom
+          : Math.min(0, fieldBounds.top - visibleTop);
+        if (Math.abs(delta) > 1) (modal ?? window).scrollBy({ top: delta, behavior: 'instant' });
+      });
+    }
+
+    viewport.addEventListener('resize', keepFieldVisible);
+    viewport.addEventListener('scroll', keepFieldVisible);
+    container.addEventListener('focusin', keepFieldVisible);
+    keepFieldVisible();
+    return () => {
+      cancelAnimationFrame(frame);
+      viewport.removeEventListener('resize', keepFieldVisible);
+      viewport.removeEventListener('scroll', keepFieldVisible);
+      container.removeEventListener('focusin', keepFieldVisible);
+      modal?.style.removeProperty('--rsvp-viewport-top');
+      modal?.style.removeProperty('--rsvp-viewport-height');
+      modal?.style.removeProperty('--rsvp-viewport-bottom');
+    };
+  }, [active, popup, root]);
+
+  function submitAgain() {
+    sheetAttempt.current = null;
+    setStatus({ kind: 'idle' });
+    heading.current?.focus();
+  }
 
   async function submit(event) {
     event.preventDefault();
     if (pending.current || Date.now() > deadline) return;
     const fields = new FormData(event.currentTarget);
     const name = String(fields.get('name') ?? '').trim();
-    const guests = attending ? fields.getAll('guest').map((item) => String(item).trim()) : [];
+    const guests = fields.getAll('guest').map((item) => String(item).trim());
     const note = String(fields.get('message') ?? '').trim();
     // Include accompanying names in the existing optional message column.
     const message = [guests.length && `Additional attendees: ${guests.join(', ')}`, note].filter(Boolean).join('\n\n');
-    if (!name || (attending && guests.length !== seats - 1) || guests.some((guest) => !guest)) {
+    if (!name || guests.length !== seats - 1 || guests.some((guest) => !guest)) {
       setStatus({ kind: 'error', text: 'Please enter each attendee’s name.' });
       return;
     }
@@ -124,7 +174,7 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
         p_wedding_slug: weddingSlug || identity.slug,
         p_full_name: name,
         p_attendance: attendance,
-        p_guest_count: attending ? seats : 1,
+        p_guest_count: seats,
         p_message: message || null,
       });
       if (error) throw error;
@@ -141,7 +191,7 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
       <Flourish section="rsvp" corner="top-left" width={255} height={221} motion={motion('rsvp-floral-top')} />
       <Flourish section="rsvp" corner="bottom-right" width={276} height={243} motion={motion('rsvp-floral-bottom')} />
       <header className="stationery-heading" {...motion('rsvp-heading')}>
-        <p>RSVP</p><h2 id="rsvp-heading">Will you be joining us?</h2><StationeryDivider />
+        <p>RSVP</p><h2 id="rsvp-heading" ref={heading} tabIndex={-1}>Will you be joining us?</h2><StationeryDivider />
         {config.intro && <div className="reply-intro">{inlineDeadline < 0 ? config.intro : <>
           {config.intro.slice(0, inlineDeadline)}<time dateTime={config.deadline}>{deadlineLabel}</time>
           {config.intro.slice(inlineDeadline + deadlineLabel.length)}
@@ -150,8 +200,12 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
         {config.policyText && <p className="reply-policy">{config.policyText}</p>}
       </header>
       <div className="reply-content" {...motion('rsvp-form')}>
-        {status.kind === 'success' ? <div className="rsvp-success" role="status"><Check size={22} aria-hidden="true" />
-          <h3>Thank you for replying.</h3><p>{status.text}</p></div>
+        {status.kind === 'success' ? <div className="rsvp-success">
+          <div role="status"><Check size={22} aria-hidden="true" />
+            <h3>Thank you for replying.</h3><p>{status.text}</p>
+          </div>
+          {!closed && <button type="button" className="reply-submit" onClick={submitAgain}>Submit again</button>}
+        </div>
           : closed ? <p className="reply-closed">Online RSVPs are closed. Please contact the couple directly about your plans.</p>
             : <form onSubmit={submit} aria-busy={busy}>
               <fieldset disabled={busy} className="reply-fields">
@@ -165,19 +219,17 @@ export default function Rsvp({ identity, config, active, revealed, prompted }) {
                   </label>)}
                 </fieldset>
                 <div className="reply-guests">
-                  <AdaptiveField shown={attending}>
-                    <label className="reply-field">Number of guests
-                      <select name="seats" value={seats} disabled={!attending} onChange={(event) => setSeatSelection(Number(event.target.value))}>
-                        {choices.map((count) => <option key={count} value={count}>{count}</option>)}
-                      </select>
-                    </label>
-                  </AdaptiveField>
+                  <label className="reply-field">Number of guests
+                    <select name="seats" value={seats} onChange={(event) => setSeatSelection(Number(event.target.value))}>
+                      {choices.map((count) => <option key={count} value={count}>{count}</option>)}
+                    </select>
+                  </label>
                   <label className="reply-field">{config.nameLabel}
                     <input name="name" autoComplete="name" maxLength={160} required pattern=".*\S.*" placeholder={config.namePlaceholder}
                       defaultValue={draft.current.name} onChange={(event) => { draft.current.name = event.target.value; }} />
                   </label>
                   {Array.from({ length: Math.max(...choices) - 1 }, (_, index) => {
-                    const shown = attending && index + 2 <= seats;
+                    const shown = index + 2 <= seats;
                     return <AdaptiveField key={index} shown={shown}>
                       <label className="reply-field">Guest {index + 2} full name
                         <input name="guest" disabled={!shown} required={shown} maxLength={160} pattern=".*\S.*"

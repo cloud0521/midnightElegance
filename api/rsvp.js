@@ -41,7 +41,7 @@ export async function handleRsvp(request, response, environment) {
   }
 
   try {
-    const maxGuests = Math.max(1, Math.min(10, Math.floor(Number(environment.RSVP_MAX_GUESTS) || 1)));
+    const maxGuests = Math.max(1, Math.min(5, Math.floor(Number(environment.RSVP_MAX_GUESTS) || 5)));
     const payload = validateRsvpPayload(await readJsonBody(request), maxGuests);
     if (payload.honeypot) {
       sendJson(response, 200, {

@@ -14,16 +14,14 @@ import WeddingDay from './WeddingDay';
 import { AttireGuide, WeddingNotes, Closing } from './FinalSections';
 import ScriptureIntro from './ScriptureIntro';
 
-import openingBackground from './assets/opening/midnight-background.webp';
-import openingDivider from './assets/opening/gold-star-divider.webp';
-import openingButtonFrame from './assets/opening/gold-button-frame.webp';
+import openingWaves from './assets/opening/cinematic-gold-waves.webp';
 import './opening.css';
 import heroBackground from './assets/hero/hero-midnight-background.webp';
 import topFloral from './assets/hero/floral-top-left.webp';
 import bottomFloral from './assets/hero/floral-bottom-right.webp';
 import './hero.css';
 
-const openingPortraitSizes = '(min-width: 741px) min(72vw, 740px), 100vw';
+const openingPortraitSizes = '(min-width: 1440px) 1440px, 100vw';
 
 function HeroFrame() {
   const gold = useId();
@@ -60,6 +58,7 @@ function HeroFrame() {
 function Opening({ experience, portrait, monogram, phase, onOpen, onExit }) {
   const { identity } = experience;
   const heading = useRef(null);
+  const [firstName, ...remainingNames] = identity.coupleNames.split(' & ');
 
   useEffect(() => {
     if (phase === 'sealed') heading.current?.focus({ preventScroll: true });
@@ -69,25 +68,24 @@ function Opening({ experience, portrait, monogram, phase, onOpen, onExit }) {
     onAnimationEnd={(event) => {
       if (event.currentTarget === event.target && event.animationName === 'opening-dissolve') onExit();
     }}>
-    <img className="opening-sky" src={openingBackground} alt="" width="947" height="1661" />
+    <figure className="opening-portrait">
+      <Photo photo={portrait} sizes={openingPortraitSizes} priority />
+    </figure>
+    <div className="opening-waves" aria-hidden="true">
+      <img src={openingWaves} alt="" width="941" height="247" />
+    </div>
     <div className="opening-layout">
       <header className="opening-letter">
         {monogram
-          ? <span className="opening-monogram opening-foil" style={{ '--foil-image': `url("${monogram}")` }}>
-            <img src={monogram} alt="" width="167" height="198" />
-          </span>
+          ? <img className="opening-monogram" src={monogram} alt="" width="1254" height="1254" />
           : <span className="opening-monogram-text" aria-hidden="true">{identity.shortNames}</span>}
         <p className="opening-kicker">The wedding of</p>
-        <h1 tabIndex={-1} ref={heading}>{identity.coupleNames}</h1>
-        <img className="opening-divider" src={openingDivider} alt="" width="394" height="36" />
+        <h1 tabIndex={-1} ref={heading}>{firstName}{remainingNames.length > 0 &&
+          <> <span>&amp;</span> {remainingNames.join(' & ')}</>}</h1>
+        <span className="opening-divider" aria-hidden="true"><i /></span>
         <time className="invitation-date" dateTime={identity.weddingDate}>{dateLabel(identity.weddingDate)}</time>
       </header>
-      <figure className="opening-portrait">
-        <Photo photo={portrait} sizes={openingPortraitSizes} priority />
-      </figure>
-      <button type="button" className="open-button opening-foil" onClick={onOpen} disabled={phase !== 'sealed'}
-        style={{ '--foil-image': `url("${openingButtonFrame}")` }}>
-        <img src={openingButtonFrame} alt="" width="595" height="143" />
+      <button type="button" className="open-button" onClick={onOpen} disabled={phase !== 'sealed'}>
         <span>Open invitation</span>
       </button>
     </div>
@@ -118,7 +116,7 @@ export default function App() {
   const showingScripture = phase === 'scripture' || phase === 'scripture-exiting';
 
   useEffect(() => {
-    for (const src of [openingBackground, openingDivider, openingButtonFrame, openingMonogram, heroBackground, topFloral, bottomFloral]) {
+    for (const src of [openingWaves, openingMonogram, heroBackground, topFloral, bottomFloral]) {
       if (src) preload(src, { as: 'image' });
     }
     preload(openingPortrait.src, {
